@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="meta-title">StopSmoke — Supporto Ufficiale & Assistenza</title>
+  <meta id="meta-desc" name="description" content="Centro di assistenza e supporto per l'applicazione iOS StopSmoke. FAQ, risoluzione problemi, collaborazioni e contatto diretto con lo sviluppatore.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0e17;
+      --card-bg: rgba(255, 255, 255, 0.035);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover-border: rgba(255, 65, 108, 0.4);
+      --primary-red: #ff3366;
+      --primary-gradient: linear-gradient(135deg, #ff3366 0%, #ff5e3a 100%);
+      --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      --collab-gradient: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-green: #10b981;
+      --accent-blue: #38bdf8;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(255, 51, 102, 0.14) 0%, transparent 60%),
+        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 15% 75%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 80px 20px;
+    }
+
+    /* TOP BAR & LANGUAGE SWITCHER */
+    .top-nav {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-top: 10px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50px;
+      padding: 4px;
+      gap: 4px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .lang-btn.active {
+      color: #ffffff;
+      background: var(--primary-gradient);
+      box-shadow: 0 2px 10px rgba(255, 51, 102, 0.4);
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .app-icon {
+      width: 82px;
+      height: 82px;
+      background: var(--primary-gradient);
+      border-radius: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      box-shadow: 0 16px 36px rgba(255, 51, 102, 0.35);
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(255, 51, 102, 0.12);
+      border: 1px solid rgba(255, 51, 102, 0.3);
+      border-radius: 50px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ff6b8b;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      background: linear-gradient(180deg, #ffffff 40%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* STATUS BANNER */
+    .status-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 45px;
+    }
+
+    .status-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s ease;
+    }
+
+    .status-item:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .status-icon {
+      font-size: 26px;
+    }
+
+    .status-text h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .status-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* DIRECT EMAIL BOX */
+    .email-box {
+      background: linear-gradient(135deg, rgba(255, 51, 102, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 51, 102, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 45px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .email-info h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .email-info p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .email-address {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      color: #ff85a1;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 10px 18px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 10px;
+      border: 1px dashed rgba(255, 51, 102, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .email-address:hover {
+      background: rgba(255, 51, 102, 0.18);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* SECTIONS */
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-title span {
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-title.collab-title span {
+      background: var(--collab-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* FAQ ACCORDION */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 50px;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .faq-item:hover {
+      border-color: var(--card-hover-border);
+    }
+
+    .faq-question {
+      padding: 18px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      gap: 14px;
+    }
+
+    .faq-arrow {
+      font-size: 12px;
+      color: var(--primary-red);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.active .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      padding: 0 22px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 380px;
+      padding-bottom: 20px;
+    }
+
+    /* COLLABORATORS SECTION */
+    .collab-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 182, 212, 0.03) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      margin-bottom: 50px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .collab-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--collab-gradient);
+    }
+
+    .collab-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .collab-badge {
+      padding: 4px 12px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #34d399;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .collab-card h3 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.3px;
+    }
+
+    .collab-intro {
+      font-size: 14.5px;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .collab-roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .collab-role-item {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .collab-role-item:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .collab-role-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .collab-role-text h5 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 2px;
+    }
+
+    .collab-role-text p {
+      font-size: 11.5px;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    .collab-cta-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .collab-cta-text {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      max-width: 500px;
+    }
+
+    .btn-collab {
+      background: var(--collab-gradient);
+      color: #04241b;
+      font-weight: 800;
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+      transition: all 0.2s ease;
+      font-size: 14px;
+    }
+
+    .btn-collab:hover {
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.5);
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    /* CONTACT / ACTION CARDS */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+
+    .contact-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .contact-card:hover {
+      border-color: var(--card-hover-border);
+      transform: translateY(-3px);
+    }
+
+    .contact-card .card-icon {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .contact-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--primary-gradient);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(255, 51, 102, 0.3);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 26px rgba(255, 51, 102, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding-top: 35px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    footer p {
+      margin-bottom: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px 16px 60px 16px;
+      }
+      h1 {
+        font-size: 28px;
+      }
+      .collab-roles-grid {
+        grid-template-columns: 1fr;
+      }
+      .email-box {
+        padding: 20px;
+      }
+      .email-address {
+        width: 100%;
+        justify-content: center;
+      }
+      .top-nav {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- TOP NAVIGATION & LANGUAGE SWITCHER -->
+    <div class="top-nav">
+      <div class="lang-switcher" role="tablist" aria-label="Language Selector">
+        <button class="lang-btn active" data-lang="it" onclick="setLanguage('it')">🇮🇹 IT</button>
+        <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇬🇧 EN</button>
+        <button class="lang-btn" data-lang="es" onclick="setLanguage('es')">🇪🇸 ES</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">🇫🇷 FR</button>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+      <div class="app-icon">🚭</div>
+      <div><span class="badge" id="txt-badge">Supporto Ufficiale</span></div>
+      <h1 id="txt-title">StopSmoke — Centro Assistenza</h1>
+      <p class="subtitle" id="txt-subtitle">Tutto ciò di cui hai bisogno per utilizzare al meglio StopSmoke per iOS, monitorare la tua salute e ricevere supporto diretto.</p>
+    </header>
+
+    <!-- STATUS BANNER -->
+    <div class="status-banner">
+      <div class="status-item">
+        <div class="status-icon">⚡️</div>
+        <div class="status-text">
+          <h4 id="txt-status-resp-title">Tempi di Risposta</h4>
+          <p id="txt-status-resp-desc">&lt; 24-48 ore lavorative</p>
+        </div>
+      </div>
+      <div class="status-item">
+        <div class="status-icon">🔒</div>
+        <div class="status-text">
+          <h4 id="txt-status-priv-title">Privacy al 100%</h4>
+          <p id="txt-status-priv-desc">Nessun dato esce dal dispositivo</p>
+        </div>
+      </div>
+      <div class="status-item">
+        <div class="status-icon">📱</div>
+        <div class="status-text">
+          <h4 id="txt-status-comp-title">Compatibilità</h4>
+          <p id="txt-status-comp-desc">Richiede iOS 18.0 o versioni successive</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOX EMAIL DIRETTA -->
+    <div class="email-box">
+      <div class="email-info">
+        <h4 id="txt-emailbox-title">Hai bisogno di supporto personalizzato?</h4>
+        <p id="txt-emailbox-desc">Scrivici direttamente per ricevere assistenza tecnica dal nostro team di sviluppo.</p>
+      </div>
+      <a href="mailto:stopsmoke.app@proton.me" class="email-address" id="lnk-direct-email">
+        ✉️ stopsmoke.app@proton.me
+      </a>
+    </div>
+
+    <!-- FAQ SECTION -->
+    <h2 class="section-title"><span id="txt-faq-heading-span">Domande Frequenti</span> <span id="txt-faq-heading-sub">(FAQ)</span></h2>
+    <div class="faq-list">
+      <div class="faq-item active">
+        <div class="faq-question">
+          <span id="txt-faq-q1">Come funziona il calcolo del denaro risparmiato e delle sigarette evitate?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer" id="txt-faq-a1">
+          StopSmoke calcola in tempo reale i tuoi traguardi economici confrontando il tempo esatto trascorso dall'inizio del percorso con le tue abitudini medie (numero giornaliero di sigarette e costo del pacchetto inseriti durante l'onboarding iniziale). Puoi aggiornare questi parametri in qualsiasi momento dal menu delle impostazioni.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span id="txt-faq-q2">Come si aggiorna il modello 3D interattivo e l'Health Score?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer" id="txt-faq-a2">
+          L'Health Score (da 0 a 99) e la rigenerazione degli organi nel modello anatomico 3D crescono progressivamente in base alle ore e ai giorni senza fumo. I traguardi sono calibrati sulle evidenze scientifiche e della letteratura medica generale (es. normalizzazione cardiaca dopo 20 minuti, recupero dell'ossigenazione dopo 8 ore, depurazione polmonare a 48-72 ore).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span id="txt-faq-q3">I miei dati di salute sono protetti e conformi al GDPR?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer" id="txt-faq-a3">
+          Assolutamente sì. StopSmoke adotta una politica nativa di <strong>Privacy by Design</strong>: tutti i tuoi dati, i registri delle sigarette, i livelli di desiderio (craving) e le note risiedono unicamente nella memoria locale protetta del tuo iPhone. Non utilizziamo tracker pubblicitari di terze parti e nessun dato sanitario viene trasmesso o venduto a server esterni.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span id="txt-faq-q4">Cosa succede se registro una sigaretta o ho una ricaduta?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer" id="txt-faq-a4">
+          Nessuna colpevolizzazione: smettere di fumare è un percorso graduale. Quando registri una sigaretta, il timer si azzera e l'Health Score subisce un riadattamento proporzionale, ma tutto lo storico delle sigarette evitate e dei soldi risparmiati in precedenza rimane intatto nella schermata delle Statistiche Avanzate.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span id="txt-faq-q5">L'applicazione fornisce diagnosi o pareri medici ufficiali?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer" id="txt-faq-a5">
+          No. I dati, le stime biologiche e l'Health Score hanno scopo esclusivamente informativo ed educativo per supportare la motivazione personale. L'app non è un dispositivo medico e non sostituisce in alcun modo il parere, la diagnosi o le indicazioni terapeutiche di un medico professionista qualificato.
+        </div>
+      </div>
+    </div>
+
+    <!-- COLLABORATORS SECTION -->
+    <div class="collab-card">
+      <div class="collab-header">
+        <span class="collab-badge" id="txt-collab-badge">COLLABORAZIONI APERTE</span>
+      </div>
+      <h3 id="txt-collab-title">Unisciti al Progetto StopSmoke — Ricerca Collaboratori</h3>
+      <p class="collab-intro" id="txt-collab-intro">
+        StopSmoke è un'app indipendente nata con una missione ambiziosa: aiutare le persone a liberarsi per sempre dalla dipendenza dal fumo grazie a tecnologia, design e dati scientifici. Cerchiamo appassionati, talenti e professionisti di <strong>qualsiasi ambito</strong> che vogliano contribuire alla crescita dell'app:
+      </p>
+
+      <div class="collab-roles-grid">
+        <div class="collab-role-item">
+          <div class="collab-role-icon">💻</div>
+          <div class="collab-role-text">
+            <h5 id="txt-role-dev-title">Sviluppatori iOS & Swift</h5>
+            <p id="txt-role-dev-desc">SwiftUI, SceneKit/RealityKit, WidgetKit & CoreData</p>
+          </div>
+        </div>
+
+        <div class="collab-role-item">
+          <div class="collab-role-icon">🩺</div>
+          <div class="collab-role-text">
+            <h5 id="txt-role-med-title">Medici & Psicologi</h5>
+            <p id="txt-role-med-desc">Terapia cognitivo-comportamentale (CBT) e dipendenze</p>
+          </div>
+        </div>
+
+        <div class="collab-role-item">
+          <div class="collab-role-icon">🎨</div>
+          <div class="collab-role-text">
+            <h5 id="txt-role-art-title">3D Artist & UI/UX Designer</h5>
+            <p id="txt-role-art-desc">Modellazione anatomica, animazioni e visual design iOS 18</p>
+          </div>
+        </div>
+
+        <div class="collab-role-item">
+          <div class="collab-role-icon">🚀</div>
+          <div class="collab-role-text">
+            <h5 id="txt-role-mkt-title">Marketing & Comunicazione</h5>
+            <p id="txt-role-mkt-desc">ASO, content creation, social media e community growth</p>
+          </div>
+        </div>
+
+        <div class="collab-role-item">
+          <div class="collab-role-icon">🌍</div>
+          <div class="collab-role-text">
+            <h5 id="txt-role-trans-title">Traduttori & Localizzazione</h5>
+            <p id="txt-role-trans-desc">Revisione e traduzioni in altre lingue globali</p>
+          </div>
+        </div>
+
+        <div class="collab-role-item">
+          <div class="collab-role-icon">✨</div>
+          <div class="collab-role-text">
+            <h5 id="txt-role-ent-title">Appassionati & Creator</h5>
+            <p id="txt-role-ent-desc">Chiunque creda nel progetto e voglia dare una mano</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="collab-cta-box">
+        <div class="collab-cta-text" id="txt-collab-cta-desc">
+          Hai competenze da offrire o un'idea da sviluppare insieme? Scrivici presentandoti e spiegando in che modo ti piacerebbe collaborare.
+        </div>
+        <a href="mailto:stopsmoke.app@proton.me?subject=Proposta%20Collaborazione%20StopSmoke&body=Ciao%20Mario,%0A%0AVorrei%20collaborare%20al%20progetto%20StopSmoke%20nell'ambito:%20%0A%0AChi%20sono%20e%20cosa%20posso%20portare:%0A%0ALink%20portfolio/GitHub/LinkedIn%20(opzionale):" class="btn-collab" id="lnk-collab-btn">
+          🤝 Collabora con Noi
+        </a>
+      </div>
+    </div>
+
+    <!-- CARDS AZIONI CONTATTO -->
+    <h2 class="section-title"><span id="txt-contact-heading-span">Canali di Contatto</span> <span id="txt-contact-heading-sub">Rapidi</span></h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div>
+          <div class="card-icon">💬</div>
+          <h3 id="txt-card1-title">Assistenza Generale</h3>
+          <p id="txt-card1-desc">Dubbi sull'utilizzo, domande sull'onboarding o difficoltà con le statistiche.</p>
+        </div>
+        <a href="mailto:stopsmoke.app@proton.me?subject=Richiesta%20Assistenza%20StopSmoke" class="btn btn-primary" id="lnk-card1-btn">
+          Scrivi al Supporto
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <div class="card-icon">🐛</div>
+          <h3 id="txt-card2-title">Segnala un Bug</h3>
+          <p id="txt-card2-desc">Hai riscontrato un malfunzionamento, un arresto anomalo o un difetto grafico?</p>
+        </div>
+        <a href="mailto:stopsmoke.app@proton.me?subject=Segnalazione%20Bug%20StopSmoke%20iOS&body=Descrizione%20del%20problema:%0A%0AModello%20iPhone:%0AVersione%20iOS:" class="btn btn-secondary" id="lnk-card2-btn">
+          Segnala Errore
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <div class="card-icon">💡</div>
+          <h3 id="txt-card3-title">Proponi una Feature</h3>
+          <p id="txt-card3-desc">Hai un'idea per migliorare l'app o vorresti una nuova funzione nei prossimi aggiornamenti?</p>
+        </div>
+        <a href="mailto:stopsmoke.app@proton.me?subject=Suggerimento%20Nuova%20Feature%20StopSmoke" class="btn btn-secondary" id="lnk-card3-btn">
+          Invia Idea
+        </a>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-links">
+        <a href="mailto:stopsmoke.app@proton.me" id="lnk-footer-support">Assistenza</a>
+        <a href="mailto:stopsmoke.app@proton.me?subject=Privacy%20Inquiry%20StopSmoke" id="lnk-footer-privacy">Privacy</a>
+        <a href="https://github.com/mariodeveloper-1/STOPSMOKE" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p id="txt-footer-copy">© 2026 StopSmoke. Creato da Mario Balletta. Tutti i diritti riservati.</p>
+      <p style="font-size: 11px; opacity: 0.6;" id="txt-footer-tech">Progettato per iOS 18 • Built with SwiftUI & SceneKit</p>
+    </footer>
+  </div>
+
+  <script>
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.parentElement;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(other => other.classList.remove('active'));
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // DICTIONARY FOR 4 LANGUAGES
+    const i18nData = {
+      it: {
+        metaTitle: "StopSmoke — Supporto Ufficiale & Assistenza",
+        metaDesc: "Centro di assistenza e supporto per l'applicazione iOS StopSmoke. FAQ, risoluzione problemi, collaborazioni e contatto diretto con lo sviluppatore.",
+        badge: "Supporto Ufficiale",
+        title: "StopSmoke — Centro Assistenza",
+        subtitle: "Tutto ciò di cui hai bisogno per utilizzare al meglio StopSmoke per iOS, monitorare la tua salute e ricevere supporto diretto.",
+        statusRespTitle: "Tempi di Risposta",
+        statusRespDesc: "< 24-48 ore lavorative",
+        statusPrivTitle: "Privacy al 100%",
+        statusPrivDesc: "Nessun dato esce dal dispositivo",
+        statusCompTitle: "Compatibilità",
+        statusCompDesc: "Richiede iOS 18.0 o versioni successive",
+        emailboxTitle: "Hai bisogno di supporto personalizzato?",
+        emailboxDesc: "Scrivici direttamente per ricevere assistenza tecnica dal nostro team di sviluppo.",
+        faqHeadingSpan: "Domande Frequenti",
+        faqHeadingSub: "(FAQ)",
+        faqQ1: "Come funziona il calcolo del denaro risparmiato e delle sigarette evitate?",
+        faqA1: "StopSmoke calcola in tempo reale i tuoi traguardi economici confrontando il tempo esatto trascorso dall'inizio del percorso con le tue abitudini medie (numero giornaliero di sigarette e costo del pacchetto inseriti durante l'onboarding iniziale). Puoi aggiornare questi parametri in qualsiasi momento dal menu delle impostazioni.",
+        faqQ2: "Come si aggiorna il modello 3D interattivo e l'Health Score?",
+        faqA2: "L'Health Score (da 0 a 99) e la rigenerazione degli organi nel modello anatomico 3D crescono progressivamente in base alle ore e ai giorni senza fumo. I traguardi sono calibrati sulle evidenze scientifiche e della letteratura medica generale (es. normalizzazione cardiaca dopo 20 minuti, recupero dell'ossigenazione dopo 8 ore, depurazione polmonare a 48-72 ore).",
+        faqQ3: "I miei dati di salute sono protetti e conformi al GDPR?",
+        faqA3: "Assolutamente sì. StopSmoke adotta una politica nativa di <strong>Privacy by Design</strong>: tutti i tuoi dati, i registri delle sigarette, i livelli di desiderio (craving) e le note risiedono unicamente nella memoria locale protetta del tuo iPhone. Non utilizziamo tracker pubblicitari di terze parti e nessun dato sanitario viene trasmesso o venduto a server esterni.",
+        faqQ4: "Cosa succede se registro una sigaretta o ho una ricaduta?",
+        faqA4: "Nessuna colpevolizzazione: smettere di fumare è un percorso graduale. Quando registri una sigaretta, il timer si azzera e l'Health Score subisce un riadattamento proporzionale, ma tutto lo storico delle sigarette evitate e dei soldi risparmiati in precedenza rimane intatto nella schermata delle Statistiche Avanzate.",
+        faqQ5: "L'applicazione fornisce diagnosi o pareri medici ufficiali?",
+        faqA5: "No. I dati, le stime biologiche e l'Health Score hanno scopo esclusivamente informativo ed educativo per supportare la motivazione personale. L'app non è un dispositivo medico e non sostituisce in alcun modo il parere, la diagnosi o le indicazioni terapeutiche di un medico professionista qualificato.",
+        collabBadge: "COLLABORAZIONI APERTE",
+        collabTitle: "Unisciti al Progetto StopSmoke — Ricerca Collaboratori",
+        collabIntro: "StopSmoke è un'app indipendente nata con una missione ambiziosa: aiutare le persone a liberarsi per sempre dalla dipendenza dal fumo grazie a tecnologia, design e dati scientifici. Cerchiamo appassionati, talenti e professionisti di <strong>qualsiasi ambito</strong> che vogliano contribuire alla crescita dell'app:",
+        roleDevTitle: "Sviluppatori iOS & Swift",
+        roleDevDesc: "SwiftUI, SceneKit/RealityKit, WidgetKit & CoreData",
+        roleMedTitle: "Medici & Psicologi",
+        roleMedDesc: "Terapia cognitivo-comportamentale (CBT) e dipendenze",
+        roleArtTitle: "3D Artist & UI/UX Designer",
+        roleArtDesc: "Modellazione anatomica, animazioni e visual design iOS 18",
+        roleMktTitle: "Marketing & Comunicazione",
+        roleMktDesc: "ASO, content creation, social media e community growth",
+        roleTransTitle: "Traduttori & Localizzazione",
+        roleTransDesc: "Revisione e traduzioni in altre lingue globali",
+        roleEntTitle: "Appassionati & Creator",
+        roleEntDesc: "Chiunque creda nel progetto e voglia dare una mano",
+        collabCtaDesc: "Hai competenze da offrire o un'idea da sviluppare insieme? Scrivici presentandoti e spiegando in che modo ti piacerebbe collaborare.",
+        collabBtn: "🤝 Collabora con Noi",
+        collabSubject: "Proposta Collaborazione StopSmoke",
+        collabBody: "Ciao Mario,\n\nVorrei collaborare al progetto StopSmoke nell'ambito: \n\nChi sono e cosa posso portare:\n\nLink portfolio/GitHub/LinkedIn (opzionale):",
+        contactHeadingSpan: "Canali di Contatto",
+        contactHeadingSub: "Rapidi",
+        card1Title: "Assistenza Generale",
+        card1Desc: "Dubbi sull'utilizzo, domande sull'onboarding o difficoltà con le statistiche.",
+        card1Btn: "Scrivi al Supporto",
+        card1Subject: "Richiesta Assistenza StopSmoke",
+        card2Title: "Segnala un Bug",
+        card2Desc: "Hai riscontrato un malfunzionamento, un arresto anomalo o un difetto grafico?",
+        card2Btn: "Segnala Errore",
+        card2Subject: "Segnalazione Bug StopSmoke iOS",
+        card2Body: "Descrizione del problema:\n\nModello iPhone:\nVersione iOS:",
+        card3Title: "Proponi una Feature",
+        card3Desc: "Hai un'idea per migliorare l'app o vorresti una nuova funzione nei prossimi aggiornamenti?",
+        card3Btn: "Invia Idea",
+        card3Subject: "Suggerimento Nuova Feature StopSmoke",
+        footerSupport: "Assistenza",
+        footerPrivacy: "Privacy",
+        footerCopy: "© 2026 StopSmoke. Creato da Mario Balletta. Tutti i diritti riservati.",
+        footerTech: "Progettato per iOS 18 • Built with SwiftUI & SceneKit"
+      },
+      en: {
+        metaTitle: "StopSmoke — Official Help & Support Center",
+        metaDesc: "Official support and assistance portal for StopSmoke iOS app. FAQs, troubleshooting, collaboration inquiries, and direct contact with the developer.",
+        badge: "Official Support",
+        title: "StopSmoke — Help & Support",
+        subtitle: "Everything you need to get the most out of StopSmoke for iOS, track your health recovery, and get direct assistance.",
+        statusRespTitle: "Response Time",
+        statusRespDesc: "< 24-48 business hours",
+        statusPrivTitle: "100% Privacy",
+        statusPrivDesc: "No health data leaves your device",
+        statusCompTitle: "Compatibility",
+        statusCompDesc: "Requires iOS 18.0 or later",
+        emailboxTitle: "Need personalized support?",
+        emailboxDesc: "Email us directly for quick technical assistance from our development team.",
+        faqHeadingSpan: "Frequently Asked",
+        faqHeadingSub: "Questions (FAQ)",
+        faqQ1: "How is money saved and cigarettes avoided calculated?",
+        faqA1: "StopSmoke calculates your financial savings in real time based on the exact elapsed time since your quit date and your baseline habits (daily cigarettes and pack price entered during setup). You can update these parameters anytime in the app settings.",
+        faqQ2: "How do the interactive 3D model and Health Score update?",
+        faqA2: "The Health Score (0 to 99) and organ regeneration in the 3D model advance based on smoke-free hours and days. Milestones are grounded in medical literature (e.g., heart rate normalization after 20 minutes, blood oxygen recovery at 8 hours, lung cleansing at 48-72 hours).",
+        faqQ3: "Is my personal and health data secure and GDPR compliant?",
+        faqA3: "Yes, 100%. StopSmoke operates on a native <strong>Privacy-by-Design</strong> architecture: all your logs, craving entries, and notes stay strictly on your local iPhone storage. We don't use third-party trackers, and no health data is ever transmitted or sold to external servers.",
+        faqQ4: "What happens if I log a cigarette or have a slip-up?",
+        faqA4: "Zero guilt: quitting smoking is a gradual journey. When logging a cigarette, your current streak resets and the Health Score adjusts proportionally, but your entire history of saved money and avoided cigarettes remains safely preserved in your Advanced Statistics.",
+        faqQ5: "Does the app provide medical diagnoses or professional advice?",
+        faqA5: "No. All recovery estimates, biological indicators, and the Health Score are strictly for educational and motivational purposes. StopSmoke is not a medical device and does not replace medical consultation, diagnosis, or treatment by a licensed physician.",
+        collabBadge: "OPEN COLLABORATION",
+        collabTitle: "Join StopSmoke — Open Call for Collaborators",
+        collabIntro: "StopSmoke is an independent project with an ambitious mission: empowering people worldwide to break free from smoking addiction through design, tech, and science. We actively welcome contributors from <strong>any field</strong>:",
+        roleDevTitle: "iOS & Swift Developers",
+        roleDevDesc: "SwiftUI, SceneKit/RealityKit, WidgetKit & CoreData",
+        roleMedTitle: "Physicians & Psychologists",
+        roleMedDesc: "Cognitive Behavioral Therapy (CBT) & addiction specialists",
+        roleArtTitle: "3D Artists & UI/UX Designers",
+        roleArtDesc: "Anatomical modeling, animations & iOS 18 visual design",
+        roleMktTitle: "Marketing & Growth",
+        roleMktDesc: "ASO, content creation, social media & community growth",
+        roleTransTitle: "Translators & Localization",
+        roleTransDesc: "Review and translations for additional languages",
+        roleEntTitle: "Enthusiasts & Creators",
+        roleEntDesc: "Anyone passionate about the cause and willing to lend a hand",
+        collabCtaDesc: "Have skills to offer or an idea you want to build together? Reach out with a short introduction and how you'd like to collaborate.",
+        collabBtn: "🤝 Join the Project",
+        collabSubject: "StopSmoke Collaboration Proposal",
+        collabBody: "Hi Mario,\n\nI'd like to collaborate on StopSmoke in the area of: \n\nAbout me and what I can bring:\n\nPortfolio/GitHub/LinkedIn link (optional):",
+        contactHeadingSpan: "Quick Contact",
+        contactHeadingSub: "Channels",
+        card1Title: "General Support",
+        card1Desc: "Questions about setup, features, or tracking your quit-smoking progress.",
+        card1Btn: "Contact Support",
+        card1Subject: "StopSmoke Support Request",
+        card2Title: "Report a Bug",
+        card2Desc: "Encountered a glitch, unexpected crash, or visual interface defect?",
+        card2Btn: "Report an Issue",
+        card2Subject: "StopSmoke iOS Bug Report",
+        card2Body: "Issue description:\n\niPhone Model:\niOS Version:",
+        card3Title: "Feature Request",
+        card3Desc: "Have a great idea to improve StopSmoke or want a new feature in upcoming releases?",
+        card3Btn: "Send Idea",
+        card3Subject: "StopSmoke Feature Suggestion",
+        footerSupport: "Support",
+        footerPrivacy: "Privacy",
+        footerCopy: "© 2026 StopSmoke. Created by Mario Balletta. All rights reserved.",
+        footerTech: "Designed for iOS 18 • Built with SwiftUI & SceneKit"
+      },
+      es: {
+        metaTitle: "StopSmoke — Centro de Ayuda y Soporte Oficial",
+        metaDesc: "Portal oficial de soporte para la aplicación iOS StopSmoke. Preguntas frecuentes, solución de problemas, colaboraciones y contacto directo con el desarrollador.",
+        badge: "Soporte Oficial",
+        title: "StopSmoke — Centro de Ayuda",
+        subtitle: "Todo lo que necesitas para aprovechar al máximo StopSmoke para iOS, monitorizar tu salud y recibir asistencia directa.",
+        statusRespTitle: "Tiempo de Respuesta",
+        statusRespDesc: "< 24-48 horas laborables",
+        statusPrivTitle: "Privacidad 100%",
+        statusPrivDesc: "Ningún dato sale del dispositivo",
+        statusCompTitle: "Compatibilidad",
+        statusCompDesc: "Requiere iOS 18.0 o posterior",
+        emailboxTitle: "¿Necesitas soporte personalizado?",
+        emailboxDesc: "Escríbenos directamente para recibir asistencia técnica de nuestro equipo de desarrollo.",
+        faqHeadingSpan: "Preguntas",
+        faqHeadingSub: "Frecuentes (FAQ)",
+        faqQ1: "¿Cómo se calcula el dinero ahorrado y los cigarrillos evitados?",
+        faqA1: "StopSmoke calcula en tiempo real tu ahorro económico comparando el tiempo exacto transcurrido desde tu inicio con tus hábitos promedio (cigarrillos diarios y precio por cajetilla introducidos al principio). Puedes modificar estos parámetros cuando desees en los ajustes.",
+        faqQ2: "¿Cómo se actualizan el modelo 3D interactivo y el Health Score?",
+        faqA2: "El Health Score (de 0 a 99) y la regeneración de los órganos en el modelo 3D avanzan con las horas y días sin fumar. Los hitos se basan en literatura médica general (ritmo cardíaco tras 20 min, oxígeno a las 8 h, depuración pulmonar a las 48-72 h).",
+        faqQ3: "¿Mis datos de salud están protegidos y cumplen con el RGPD?",
+        faqA3: "Absolutamente sí. StopSmoke cuenta con un diseño nativo de <strong>Privacidad por Diseño</strong>: todos los registros, cravings y notas residen únicamente en la memoria local de tu iPhone. No usamos rastreadores publicitarios ni enviamos datos médicos a servidores externos.",
+        faqQ4: "¿Qué ocurre si registro un cigarrillo o tengo una recaída?",
+        faqA4: "Cero culpa: dejar de fumar es un proceso de aprendizaje gradual. Al registrar un cigarrillo, el temporizador se reinicia y el Health Score se ajusta proporcionalmente, pero todo tu historial previo de ahorro y cigarrillos evitados se conserva en Estadísticas.",
+        faqQ5: "¿La aplicación proporciona diagnóstico o consejo médico profesional?",
+        faqA5: "No. Las estimaciones de recuperación y el Health Score tienen finalidad exclusivamente informativa y motivacional. La app no es un dispositivo médico y no sustituye en ningún caso el criterio diagnóstico o terapéutico de un profesional sanitario cualificado.",
+        collabBadge: "COLABORACIONES ABIERTAS",
+        collabTitle: "Únete al Proyecto StopSmoke — Búsqueda de Colaboradores",
+        collabIntro: "StopSmoke es un proyecto independiente con una gran misión: ayudar a miles de personas a dejar el tabaco mediante tecnología, diseño y rigor científico. Buscamos colaboradores entusiastas y profesionales de <strong>cualquier área</strong>:",
+        roleDevTitle: "Desarrolladores iOS & Swift",
+        roleDevDesc: "SwiftUI, SceneKit/RealityKit, WidgetKit y CoreData",
+        roleMedTitle: "Médicos y Psicólogos",
+        roleMedDesc: "Terapia cognitivo-conductual (TCC) y adicciones",
+        roleArtTitle: "Artistas 3D y Diseñadores UI/UX",
+        roleArtDesc: "Modelado anatómico, animaciones y diseño visual para iOS 18",
+        roleMktTitle: "Marketing y Comunicación",
+        roleMktDesc: "ASO, creación de contenido, redes sociales y comunidad",
+        roleTransTitle: "Traductores y Localización",
+        roleTransDesc: "Revisión y traducción a nuevos idiomas",
+        roleEntTitle: "Entusiastas y Creadores",
+        roleEntDesc: "Cualquier persona que crea en la causa y quiera sumar",
+        collabCtaDesc: "¿Tienes habilidades que aportar o una propuesta para desarrollar juntos? Escríbenos contándonos sobre ti y cómo te gustaría colaborar.",
+        collabBtn: "🤝 Colabora con Nosotros",
+        collabSubject: "Propuesta de Colaboración StopSmoke",
+        collabBody: "Hola Mario,\n\nMe gustaría colaborar en el proyecto StopSmoke en el área de: \n\nSobre mí y lo que puedo aportar:\n\nEnlace a portafolio/GitHub/LinkedIn (opcional):",
+        contactHeadingSpan: "Canales de Contacto",
+        contactHeadingSub: "Rápidos",
+        card1Title: "Asistencia General",
+        card1Desc: "Dudas sobre el uso de la aplicación, configuración o seguimiento de progresos.",
+        card1Btn: "Escribir al Soporte",
+        card1Subject: "Solicitud de Soporte StopSmoke",
+        card2Title: "Reportar un Error",
+        card2Desc: "¿Has encontrado un fallo técnico, cierre inesperado o problema visual en la interfaz?",
+        card2Btn: "Reportar Error",
+        card2Subject: "Reporte de Error StopSmoke iOS",
+        card2Body: "Descripción del error:\n\nModelo de iPhone:\nVersión de iOS:",
+        card3Title: "Proponer una Función",
+        card3Desc: "¿Tienes una idea brillante para mejorar StopSmoke o deseas una nueva función?",
+        card3Btn: "Enviar Idea",
+        card3Subject: "Sugerencia de Función StopSmoke",
+        footerSupport: "Soporte",
+        footerPrivacy: "Privacidad",
+        footerCopy: "© 2026 StopSmoke. Creado por Mario Balletta. Todos los derechos reservados.",
+        footerTech: "Diseñado para iOS 18 • Built with SwiftUI & SceneKit"
+      },
+      fr: {
+        metaTitle: "StopSmoke — Centre d'Assistance & Support Officiel",
+        metaDesc: "Portail officiel de support pour l'application iOS StopSmoke. FAQ, résolution de problèmes, collaborations et contact direct avec le développeur.",
+        badge: "Support Officiel",
+        title: "StopSmoke — Centre d'Assistance",
+        subtitle: "Tout ce dont vous avez besoin pour tirer le meilleur parti de StopSmoke pour iOS, suivre votre santé et contacter notre équipe.",
+        statusRespTitle: "Délai de Réponse",
+        statusRespDesc: "< 24-48 heures ouvrées",
+        statusPrivTitle: "100% Confidentialité",
+        statusPrivDesc: "Aucune donnée ne quitte l'appareil",
+        statusCompTitle: "Compatibilité",
+        statusCompDesc: "Nécessite iOS 18.0 ou ultérieur",
+        emailboxTitle: "Besoin d'une assistance personnalisée ?",
+        emailboxDesc: "Écrivez-nous directement pour obtenir une aide technique rapide de notre équipe.",
+        faqHeadingSpan: "Foire Aux",
+        faqHeadingSub: "Questions (FAQ)",
+        faqQ1: "Comment sont calculées les économies et les cigarettes évitées ?",
+        faqA1: "StopSmoke calcule en temps réel vos économies financières en comparant le temps exact écoulé depuis votre arrêt avec vos habitudes de base (cigarettes quotidiennes et prix du paquet saisis au début). Vous pouvez modifier ces paramètres à tout moment dans les réglages.",
+        faqQ2: "Comment le modèle 3D interactif et le Health Score se mettent-ils à jour ?",
+        faqA2: "Le Health Score (de 0 à 99) et la régénération des organes dans le modèle 3D progressent selon les heures et jours sans fumer, basés sur la littérature médicale (fréquence cardiaque après 20 min, oxygène après 8 h, régénération pulmonaire à 48-72 h).",
+        faqQ3: "Mes données de santé sont-elles protégées et conformes au RGPD ?",
+        faqA3: "Tout à fait. StopSmoke applique une politique stricte de <strong>Confidentialité dès la conception</strong> : toutes vos données, envies et notes restent exclusivement sur la mémoire sécurisée de votre iPhone. Aucun traqueur publicitaire, aucune donnée de santé transmise.",
+        faqQ4: "Que se passe-t-il si j'enregistre une cigarette ou si je rechute ?",
+        faqA4: "Aucune culpabilisation : arrêter de fumer est un apprentissage progressif. Si vous enregistrez une cigarette, le compteur se réinitialise et le Health Score s'ajuste, mais l'historique complet de vos économies reste intact dans les Statistiques.",
+        faqQ5: "L'application fournit-elle un diagnostic ou avis médical officiel ?",
+        faqA5: "Non. Les estimations biologiques et le Health Score sont strictement éducatifs et motivationnels. StopSmoke n'est pas un dispositif médical et ne remplace pas l'avis, le diagnostic ou le traitement d'un professionnel de santé qualifié.",
+        collabBadge: "COLLABORATIONS OUVERTES",
+        collabTitle: "Rejoignez StopSmoke — Appel à Collaborateurs",
+        collabIntro: "StopSmoke est un projet indépendant dont la mission est d'aider chacun à se libérer définitivement du tabac grâce au design, à la technologie et à la science. Nous accueillons avec enthousiasme des profils de <strong>tous horizons</strong> :",
+        roleDevTitle: "Développeurs iOS & Swift",
+        roleDevDesc: "SwiftUI, SceneKit/RealityKit, WidgetKit & CoreData",
+        roleMedTitle: "Médecins & Psychologues",
+        roleMedDesc: "Thérapie comportementale et cognitive (TCC) et addictologie",
+        roleArtTitle: "Artistes 3D & Designers UI/UX",
+        roleArtDesc: "Modélisation anatomique, animations et design iOS 18",
+        roleMktTitle: "Marketing & Communication",
+        roleMktDesc: "ASO, création de contenu, réseaux sociaux et communauté",
+        roleTransTitle: "Traducteurs & Localisation",
+        roleTransDesc: "Relecture et traductions vers d'autres langues",
+        roleEntTitle: "Passionnés & Créateurs",
+        roleEntDesc: "Toute personne qui souhaite s'investir pour cette cause",
+        collabCtaDesc: "Vous avez des compétences à partager ou un projet à co-développer ? Écrivez-nous en vous présentant et en décrivant votre vision.",
+        collabBtn: "🤝 Rejoindre le Projet",
+        collabSubject: "Proposition de Collaboration StopSmoke",
+        collabBody: "Bonjour Mario,\n\nJe souhaite collaborer au projet StopSmoke dans le domaine de : \n\nÀ propos de moi :\n\nLien portfolio/GitHub/LinkedIn (facultatif) :",
+        contactHeadingSpan: "Canaux de Contact",
+        contactHeadingSub: "Rapides",
+        card1Title: "Support Général",
+        card1Desc: "Questions sur l'utilisation, la configuration ou vos statistiques de progression.",
+        card1Btn: "Écrire au Support",
+        card1Subject: "Demande d'Assistance StopSmoke",
+        card2Title: "Signaler un Bug",
+        card2Desc: "Vous avez rencontré une anomalie, un plantage inattendu ou un défaut visuel ?",
+        card2Btn: "Signaler une Erreur",
+        card2Subject: "Signalement Bug StopSmoke iOS",
+        card2Body: "Description du problème :\n\nModèle d'iPhone :\nVersion d'iOS :",
+        card3Title: "Proposer une Fonctionnalité",
+        card3Desc: "Une idée pour enrichir l'application ou une nouvelle fonctionnalité attendue ?",
+        card3Btn: "Envoyer une Idée",
+        card3Subject: "Suggestion de Fonctionnalité StopSmoke",
+        footerSupport: "Support",
+        footerPrivacy: "Confidentialité",
+        footerCopy: "© 2026 StopSmoke. Créé par Mario Balletta. Tous droits réservés.",
+        footerTech: "Conçu pour iOS 18 • Built with SwiftUI & SceneKit"
+      }
+    };
+
+    function setLanguage(lang) {
+      if (!i18nData[lang]) lang = 'it';
+      
+      const d = i18nData[lang];
+      document.documentElement.lang = lang;
+
+      // Update switcher buttons
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+
+      // Update Meta
+      document.title = d.metaTitle;
+      const metaDesc = document.getElementById('meta-desc');
+      if (metaDesc) metaDesc.setAttribute('content', d.metaDesc);
+
+      // Header
+      document.getElementById('txt-badge').textContent = d.badge;
+      document.getElementById('txt-title').textContent = d.title;
+      document.getElementById('txt-subtitle').textContent = d.subtitle;
+
+      // Status
+      document.getElementById('txt-status-resp-title').textContent = d.statusRespTitle;
+      document.getElementById('txt-status-resp-desc').innerHTML = d.statusRespDesc;
+      document.getElementById('txt-status-priv-title').textContent = d.statusPrivTitle;
+      document.getElementById('txt-status-priv-desc').textContent = d.statusPrivDesc;
+      document.getElementById('txt-status-comp-title').textContent = d.statusCompTitle;
+      document.getElementById('txt-status-comp-desc').textContent = d.statusCompDesc;
+
+      // Email Box
+      document.getElementById('txt-emailbox-title').textContent = d.emailboxTitle;
+      document.getElementById('txt-emailbox-desc').textContent = d.emailboxDesc;
+
+      // FAQ
+      document.getElementById('txt-faq-heading-span').textContent = d.faqHeadingSpan;
+      document.getElementById('txt-faq-heading-sub').textContent = d.faqHeadingSub;
+      document.getElementById('txt-faq-q1').textContent = d.faqQ1;
+      document.getElementById('txt-faq-a1').innerHTML = d.faqA1;
+      document.getElementById('txt-faq-q2').textContent = d.faqQ2;
+      document.getElementById('txt-faq-a2').innerHTML = d.faqA2;
+      document.getElementById('txt-faq-q3').textContent = d.faqQ3;
+      document.getElementById('txt-faq-a3').innerHTML = d.faqA3;
+      document.getElementById('txt-faq-q4').textContent = d.faqQ4;
+      document.getElementById('txt-faq-a4').innerHTML = d.faqA4;
+      document.getElementById('txt-faq-q5').textContent = d.faqQ5;
+      document.getElementById('txt-faq-a5').innerHTML = d.faqA5;
+
+      // Collab Card
+      document.getElementById('txt-collab-badge').textContent = d.collabBadge;
+      document.getElementById('txt-collab-title').textContent = d.collabTitle;
+      document.getElementById('txt-collab-intro').innerHTML = d.collabIntro;
+      document.getElementById('txt-role-dev-title').textContent = d.roleDevTitle;
+      document.getElementById('txt-role-dev-desc').textContent = d.roleDevDesc;
+      document.getElementById('txt-role-med-title').textContent = d.roleMedTitle;
+      document.getElementById('txt-role-med-desc').textContent = d.roleMedDesc;
+      document.getElementById('txt-role-art-title').textContent = d.roleArtTitle;
+      document.getElementById('txt-role-art-desc').textContent = d.roleArtDesc;
+      document.getElementById('txt-role-mkt-title').textContent = d.roleMktTitle;
+      document.getElementById('txt-role-mkt-desc').textContent = d.roleMktDesc;
+      document.getElementById('txt-role-trans-title').textContent = d.roleTransTitle;
+      document.getElementById('txt-role-trans-desc').textContent = d.roleTransDesc;
+      document.getElementById('txt-role-ent-title').textContent = d.roleEntTitle;
+      document.getElementById('txt-role-ent-desc').textContent = d.roleEntDesc;
+      document.getElementById('txt-collab-cta-desc').textContent = d.collabCtaDesc;
+      
+      const collabBtn = document.getElementById('lnk-collab-btn');
+      collabBtn.textContent = d.collabBtn;
+      collabBtn.href = `mailto:stopsmoke.app@proton.me?subject=${encodeURIComponent(d.collabSubject)}&body=${encodeURIComponent(d.collabBody)}`;
+
+      // Contact Cards
+      document.getElementById('txt-contact-heading-span').textContent = d.contactHeadingSpan;
+      document.getElementById('txt-contact-heading-sub').textContent = d.contactHeadingSub;
+      
+      document.getElementById('txt-card1-title').textContent = d.card1Title;
+      document.getElementById('txt-card1-desc').textContent = d.card1Desc;
+      const card1Btn = document.getElementById('lnk-card1-btn');
+      card1Btn.textContent = d.card1Btn;
+      card1Btn.href = `mailto:stopsmoke.app@proton.me?subject=${encodeURIComponent(d.card1Subject)}`;
+
+      document.getElementById('txt-card2-title').textContent = d.card2Title;
+      document.getElementById('txt-card2-desc').textContent = d.card2Desc;
+      const card2Btn = document.getElementById('lnk-card2-btn');
+      card2Btn.textContent = d.card2Btn;
+      card2Btn.href = `mailto:stopsmoke.app@proton.me?subject=${encodeURIComponent(d.card2Subject)}&body=${encodeURIComponent(d.card2Body)}`;
+
+      document.getElementById('txt-card3-title').textContent = d.card3Title;
+      document.getElementById('txt-card3-desc').textContent = d.card3Desc;
+      const card3Btn = document.getElementById('lnk-card3-btn');
+      card3Btn.textContent = d.card3Btn;
+      card3Btn.href = `mailto:stopsmoke.app@proton.me?subject=${encodeURIComponent(d.card3Subject)}`;
+
+      // Footer
+      document.getElementById('lnk-footer-support').textContent = d.footerSupport;
+      document.getElementById('lnk-footer-privacy').textContent = d.footerPrivacy;
+      document.getElementById('txt-footer-copy').textContent = d.footerCopy;
+      document.getElementById('txt-footer-tech').textContent = d.footerTech;
+
+      // Save preference
+      try {
+        localStorage.setItem('stopsmoke_lang_pref', lang);
+      } catch (e) {}
+    }
+
+    // Auto-detect language on load
+    (function initLang() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('stopsmoke_lang_pref');
+      } catch (e) {}
+
+      if (saved && i18nData[saved]) {
+        setLanguage(saved);
+        return;
+      }
+
+      const browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+      if (browserLang.startsWith('en')) {
+        setLanguage('en');
+      } else if (browserLang.startsWith('es')) {
+        setLanguage('es');
+      } else if (browserLang.startsWith('fr')) {
+        setLanguage('fr');
+      } else {
+        setLanguage('it');
+      }
+    })();
+  </script>
+</body>
+</html>
